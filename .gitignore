@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.env/
+
+# Logs
+fuzzer/fuzzer.log
+*.log
+
+# Reports (auto-generated)
+reports/*.json
+reports/*.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lab data
+lab/mosquitto/data/*
+lab/mosquitto/log/*
+!lab/mosquitto/data/.gitkeep
+!lab/mosquitto/log/.gitkeep

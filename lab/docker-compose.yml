@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt_target
+    ports:
+      - "1883:1883"   # MQTT (no TLS)
+      - "9001:9001"   # WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - mqtt_lab
+
+  mqtt_client:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt_client
+    entrypoint: ["sh", "-c", "sleep infinity"]
+    depends_on:
+      - mosquitto
+    networks:
+      - mqtt_lab
+
+networks:
+  mqtt_lab:
+    driver: bridge
