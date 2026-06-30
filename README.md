@@ -173,15 +173,3 @@ mqttfuzz/
 
 ---
 
-## Legal & Ethics
-
-> This tool is intended for use in **isolated lab environments only**.  
-> Do not run against production brokers or systems you do not own.  
-> Developed for academic research and portfolio purposes.
-
----
-
-## Author
-
-**Hamouda Mohamed Radhi**  
-M1 Sécurité des Systèmes d'Information — USTHB, Algiers  
